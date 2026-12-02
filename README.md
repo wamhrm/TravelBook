@@ -1,8 +1,6 @@
 # TravelBook
 
-TravelBook — iOS-путеводитель с подборками стран и мест, поиском по каталогу и личным избранным. Я самостоятельно разработал iOS-клиент на SwiftUI и REST API на Vapor.
-
-## Демонстрация
+TravelBook — iOS-путеводитель с подборками стран и мест.
 
 <table>
   <tr>
@@ -51,23 +49,33 @@ TravelBook — iOS-путеводитель с подборками стран �
   </tr>
 </table>
 
-## Возможности
+## Функционал
 
 - Лента с популярными материалами и постраничной подгрузкой каталога.
-- Поиск по названию, подзаголовку и категории. Просмотр материалов по категориям и карточек с фотогалереей.
+- Поиск по названию, подзаголовку и категории. Просмотр подборок по категориям и карточек с фотогалереями.
 - Регистрация и вход по email. Сохранение карточек в избранное с синхронизацией через сервер.
 - Светлая, тёмная и системная темы.
 
-## Технологии и архитектура
+## Стэк и архитектура
 
-| Часть | Реализация |
-| --- | --- |
-| iOS | Swift, SwiftUI, MVVM, Combine, `URLSession` и `async/await`, Keychain, Kingfisher |
-| Backend | Swift 6, Vapor, REST API, Fluent, PostgreSQL |
-| Развёртывание | Docker, Render, S3-совместимое хранилище Timeweb Cloud для изображений |
-| Тесты iOS | XCTest. Unit-тесты ViewModel и сервисов, базовые UI-тесты запуска и панели вкладок |
+| Категория              | Технологии                      |
+| ---------------------- | ------------------------------- |
+| Язык                   | Swift 6 (iOS & Backend)         |
+| Фреймворки             | SwiftUI, Vapor                  |
+| ORM                    | Fluent                          |
+| Облачная база данных   | PostgreSQL (Neon)               |
+| Хранилище изображений  | Postgres Storage (Neon)         |
+| Локальное хранение     | UserDefaults, Keychain          |
+| Загрузка изображений   | Kingfisher                      |
+| Инфраструктура         | Render, Docker                  |
+| Сетевое взаимодействие | URLSession, REST API            |
+| Concurrency            | Swift Concurrency (async/await) |
+| Реактивность           | Combine                         |
+| Архитектура            | MVVM, DI, SOLID                 |
+| Тесты                  | XCTest (Unit, UI)               |
+| Инструменты            | Git, Swift Package Manager      |
 
-### Инженерные решения
+## Технические особенности
 
 - **Общие сервисы.** Точка входа передаёт сервисы авторизации, каталога и избранного во ViewModel. Combine связывает состояние избранного с лентой, поиском и карточкой. Токен сессии хранится в Keychain.
 - **Постраничный каталог.** Лента и экран поиска ведут независимое состояние страниц. Сервер использует переданный клиентом seed для порядка выдачи, который сохраняется при переходе к следующей странице и меняется при обновлении подборки.
@@ -75,5 +83,4 @@ TravelBook — iOS-путеводитель с подборками стран �
 
 ## Код и запуск
 
-- [iOS-клиент](TravelBook/TravelBook) · [Backend](TravelBookBackend/Sources/TravelBookBackend) · [Unit-тесты](TravelBook/TravelBookUnitTests) · [UI-тесты](TravelBook/TravelBookUITests)
-- Откройте `TravelBook/TravelBook.xcodeproj` в Xcode, выберите схему `TravelBook` и симулятор с iOS 26 или новее. Для загрузки каталога и избранного клиент обращается к развёрнутому API.
+- [iOS](TravelBook/TravelBook) · [Backend](TravelBookBackend/Sources/TravelBookBackend) · [Unit-тесты](TravelBook/TravelBookUnitTests) · [UI-тесты](TravelBook/TravelBookUITests)
